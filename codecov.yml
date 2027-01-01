@@ -1,0 +1,32 @@
+codecov:
+  notify:
+    after_n_builds: 1
+    wait_for_ci: true
+  require_ci_to_pass: true
+
+coverage:
+  precision: 2
+  round: down
+  status:
+    project:
+      default:
+        target: auto
+        # Go coverage line mapping can shift slightly across toolchains even when
+        # the same statements stay covered. 1% absorbs that measurement noise
+        # without hiding a real library-coverage drop.
+        threshold: 1%
+    patch:
+      default:
+        target: auto
+        threshold: 0%
+
+ignore:
+  # Sample helpers and the JSON-schema generator are test/build tooling, not
+  # runtime library code. omniparser ignores the same classes of files.
+  - "omniv20/samples"
+  - "omniv20/validation/jsonschemas"
+
+comment:
+  layout: "reach,diff,flags,files"
+  behavior: default
+  require_changes: false
